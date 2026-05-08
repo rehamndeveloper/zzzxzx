@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Adina | My Eternal Love Story</title>
+  <!-- Google Fonts & Smooth Scroll -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Dancing+Script:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Canvas Confetti (Premium effect) -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none; /* elegant feel, still text selectable later */
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0510;
+      overflow-x: hidden;
+      color: #f3eefc;
+      scroll-behavior: smooth;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1e0a2b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #ff66c0;
+      border-radius: 10px;
+    }
+
+    /* SPLASH / HERO LOCK SCREEN */
+    .splash-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: radial-gradient(circle at center, #0b0412 0%, #030008 100%);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      backdrop-filter: blur(2px);
+      transition: opacity 1.2s cubic-bezier(0.2, 0.9, 0.4, 1.1), visibility 1s;
+      opacity: 1;
+      visibility: visible;
+      cursor: pointer;
+    }
+
+    .splash-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .glowing-heart-container {
+      text-align: center;
+      animation: floatGlow 2.2s infinite alternate ease-in-out;
+    }
+
+    .big-heart {
+      font-size: 140px;
+      filter: drop-shadow(0 0 25px #ff3d9a) drop-shadow(0 0 45px #ff6ec7);
+      animation: pulseHeart 1.4s infinite alternate;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .big-heart:active {
+      transform: scale(0.96);
+    }
+
+    @keyframes pulseHeart {
+      0% { text-shadow: 0 0 5px #ff99cc, 0 0 15px #ff3388; transform: scale(1);}
+      100% { text-shadow: 0 0 28px #ff66b5, 0 0 45px #ff1493; transform: scale(1.08);}
+    }
+
+    @keyframes floatGlow {
+      0% { transform: translateY(0px);}
+      100% { transform: translateY(-12px);}
+    }
+
+    .splash-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.3rem;
+      margin-top: 1.2rem;
+      background: linear-gradient(135deg, #ffb7e1, #ff65b9);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    .splash-sub {
+      font-size: 1rem;
+      color: #e9b3d4;
+      margin-top: 8px;
+      opacity: 0.9;
+    }
+
+    .open-heart-btn {
+      margin-top: 35px;
+      background: rgba(255, 70, 150, 0.2);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 120, 180, 0.6);
+      padding: 12px 32px;
+      border-radius: 60px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #ffe0f0;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 12px #ff77aa;
+    }
+
+    .open-heart-btn:hover {
+      background: #ff3d8c;
+      color: #fff;
+      box-shadow: 0 0 28px #ff4d94;
+      border-color: #ffbbdd;
+      transform: scale(1.02);
+    }
+
+    /* MAIN WEBSITE CONTENT (hidden initially) */
+    .main-content {
+      opacity: 0;
+      transition: opacity 1.8s cubic-bezier(0.12, 0.71, 0.33, 1);
+    }
+
+    .main-visible {
+      opacity: 1;
+    }
+
+    /* Global Glassmorphic sections */
+    .glass-card {
+      background: rgba(25, 10, 35, 0.5);
+      backdrop-filter: blur(12px);
+      border-radius: 32px;
+      border: 1px solid rgba(255, 128, 188, 0.35);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 15px rgba(255, 82, 176, 0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    section {
+      padding: 80px 5%;
+      position: relative;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3rem;
+      text-align: center;
+      background: linear-gradient(120deg, #ffb2e0, #f85bb0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 2rem;
+    }
+
+    /* Mouse glow follower */
+    .mouse-glow {
+      position: fixed;
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(255, 60, 150, 0.25) 0%, rgba(255, 0, 100, 0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.08s;
+      mix-blend-mode: screen;
+    }
+
+    /* Love Letter typewriter */
+    .typewriter-text {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      font-weight: 300;
+      white-space: pre-wrap;
+      border-right: 2px solid #ff99dd;
+      padding-right: 5px;
+    }
+
+    /* Gallery Polaroid + Tilt */
+    .polaroid-card {
+      background: rgba(20, 8, 28, 0.7);
+      backdrop-filter: blur(4px);
+      padding: 15px 15px 25px 15px;
+      border-radius: 18px;
+      transition: all 0.3s;
+      box-shadow: 0 20px 25px -12px rgba(0,0,0,0.4);
+      transform-style: preserve-3d;
+    }
+    .polaroid-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 12px;
+      transition: transform 0.4s;
+    }
+    .polaroid-card:hover img {
+      transform: scale(1.02);
+    }
+    .polaroid-card p {
+      text-align: center;
+      margin-top: 12px;
+      font-weight: 500;
+      color: #ffcfef;
+    }
+
+    /* Timer section */
+    .timer-box {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+    .timer-unit {
+      background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(8px);
+      padding: 20px 28px;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 105, 180, 0.7);
+    }
+    .timer-number {
+      font-size: 2.8rem;
+      font-weight: 700;
+      background: linear-gradient(45deg, #ffc0e4, #ff76bc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Love Cards grid */
+    .reasons-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+    }
+    .reason-card {
+      background: rgba(35, 12, 48, 0.65);
+      backdrop-filter: blur(12px);
+      padding: 28px 20px;
+      width: 200px;
+      border-radius: 32px;
+      text-align: center;
+      transition: 0.25s ease;
+      border: 1px solid rgba(255, 130, 200, 0.4);
+    }
+    .reason-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 0 35px #ff46aa80;
+      border-color: #ff80c0;
+    }
+
+    /* Floating elements butterflies/roses */
+    .floating-butterfly {
+      position: absolute;
+      font-size: 1.7rem;
+      pointer-events: none;
+      z-index: 20;
+      animation: floatAround 12s infinite alternate ease-in-out;
+    }
+
+    @keyframes floatAround {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 0.6;}
+      100% { transform: translate(40px, -35px) rotate(12deg); opacity: 1;}
+    }
+
+    /* Heart rain & particles canvas */
+    #particleCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .heart-rain-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 7;
+      overflow: hidden;
+    }
+    .falling-heart {
+      position: absolute;
+      font-size: 1.3rem;
+      animation: fall linear forwards;
+      color: #ff7eb3;
+      filter: drop-shadow(0 0 6px #ff2e7a);
+    }
+    @keyframes fall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1;}
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0;}
+    }
+
+    button, .final-btn {
+      background: linear-gradient(95deg, #c12d79, #ff5696);
+      border: none;
+      padding: 14px 38px;
+      border-radius: 48px;
+      font-weight: bold;
+      font-size: 1.1rem;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 8px 20px #b82b6e50;
+      transition: 0.2s;
+    }
+    button:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 22px #ff73bb;
+    }
+
+    .mute-btn {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      z-index: 300;
+      background: #1a0a22cc;
+      backdrop-filter: blur(8px);
+      border-radius: 60px;
+      width: 48px;
+      height: 48px;
+      font-size: 1.5rem;
+      border: 1px solid #ff88bb;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 750px) {
+      h2 { font-size: 2.4rem; }
+      .timer-number { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Mouse Glow Element -->
+<div class="mouse-glow" id="mouseGlow"></div>
+
+<!-- Heart Rain Container -->
+<div class="heart-rain-container" id="heartRainContainer"></div>
+
+<!-- Canvas Particles Background -->
+<canvas id="particleCanvas"></canvas>
+
+<!-- SPLASH SCREEN (Hero with heart) -->
+<div id="splashScreen" class="splash-screen">
+  <div class="glowing-heart-container">
+    <div class="big-heart" id="splashHeart">❤️</div>
+    <div class="splash-title">For The Most Beautiful Girl — Adina 💖</div>
+    <div class="splash-sub">In every universe, I’d still choose you.</div>
+    <button class="open-heart-btn" id="openHeartBtn">Open My Heart</button>
+  </div>
+</div>
+
+<!-- MAIN WEBSITE CONTENT (hidden until heart click) -->
+<div id="mainContent" class="main-content">
+  <!-- Romantic Audio Element -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="https://assets.mixkit.co/music/preview/mixkit-love-story-2187.mp3" type="audio/mpeg">
+  </audio>
+  <button id="muteToggleBtn" class="mute-btn">🔊</button>
+
+  <!-- Love Letter Section -->
+  <section id="loveLetter">
+    <div class="container">
+      <h2>✨ My Letter to You ✨</h2>
+      <div class="glass-card" style="padding: 2.5rem; max-width: 800px; margin: 0 auto;">
+        <div id="typewriterElement" class="typewriter-text" style="min-height: 180px;"></div>
+        <div style="margin-top: 20px; font-style: italic; text-align: right;">— Forever yours, Adina's love</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Memory Gallery (Polaroid + 3D tilt) -->
+  <section id="gallery">
+    <div class="container">
+      <h2>📸 Precious Memories</h2>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2.5rem;">
+        <div class="polaroid-card tilt-card" data-tilt>
+          <img src="https://picsum.photos/id/144/400/480" alt="Romantic sunset">
+          <p>✨ Our First Sunset ✨</p>
+        </div>
+        <div class="polaroid-card tilt-card" data-tilt>
+          <img src="https://picsum.photos/id/96/400/480" alt="Love dinner">
+          <p>🍷 Endless Laughter 🍷</p>
+        </div>
+        <div class="polaroid-card tilt-card" data-tilt>
+          <img src="https://picsum.photos/id/42/400/480" alt="Piano memory">
+          <p>🎵 Melody of Us 🎵</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Relationship Timer -->
+  <section id="timerSection">
+    <div class="container">
+      <h2>💞 Together Since...</h2>
+      <div class="timer-box" id="timerDisplay">
+        <div class="timer-unit"><span class="timer-number" id="days">0</span><br>Days</div>
+        <div class="timer-unit"><span class="timer-number" id="hours">0</span><br>Hours</div>
+        <div class="timer-unit"><span class="timer-number" id="minutes">0</span><br>Minutes</div>
+        <div class="timer-unit"><span class="timer-number" id="seconds">0</span><br>Seconds</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reasons I Love You Cards -->
+  <section id="reasons">
+    <div class="container">
+      <h2>💖 Reasons I Adore You 💖</h2>
+      <div class="reasons-grid">
+        <div class="reason-card">✨ Your smile 😊<br><span style="font-size: 2rem;">💫</span></div>
+        <div class="reason-card">🔥 Your attitude 😒❤️<br><span style="font-size: 2rem;">⭐</span></div>
+        <div class="reason-card">🎧 Your voice 🎧<br><span style="font-size: 2rem;">🎶</span></div>
+        <div class="reason-card">🫶🏻 Your care 🫶🏻<br><span style="font-size: 2rem;">🌸</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Emotional Final Surprise -->
+  <section id="finalSection">
+    <div class="container" style="text-align: center;">
+      <div class="glass-card" style="padding: 3rem 1.5rem; max-width: 800px; margin: 0 auto;">
+        <h2 style="font-size: 2.5rem;">✨ And no matter what happens… ✨</h2>
+        <div style="font-size: 2rem; margin: 25px 0; font-family: 'Dancing Script'; text-shadow: 0 0 12px #ff69b4;">my heart will always choose you.</div>
+        <div class="glowing-text" style="font-size: 1.5rem; margin: 20px 0;">“And in every universe… I’d still choose you.”</div>
+        <button id="finalForeverBtn" class="final-btn">Stay With Me Forever 💍</button>
+      </div>
+    </div>
+  </section>
+  <footer>For Adina ❤️ — Infinite love</footer>
+</div>
+
+<script>
+  (function() {
+    // ---------- GLOBAL VARIABLES ----------
+    const splash = document.getElementById('splashScreen');
+    const mainWrapper = document.getElementById('mainContent');
+    const bgAudio = document.getElementById('bgMusic');
+    const muteBtn = document.getElementById('muteToggleBtn');
+    let musicPlaying = false;
+    let websiteRevealed = false;
+
+    // ---------- HELPERS: PARTICLES (stars + glowing dots) ----------
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let particleCount = 120;
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 3 + 1;
+        this.speedY = Math.random() * 0.6 + 0.1;
+        this.speedX = (Math.random() - 0.5) * 0.2;
+        this.color = `rgba(255, ${120 + Math.random() * 100}, 180, ${0.4 + Math.random() * 0.5})`;
+        this.glow = Math.random() * 0.8;
+      }
+      update() {
+        this.y += this.speedY;
+        if (this.y > canvas.height) this.y = 0;
+        this.x += this.speedX;
+        if (this.x < 0) this.x = canvas.width;
+        if (this.x > canvas.width) this.x = 0;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = '#ff66b5';
+        ctx.fill();
+      }
+    }
+    function initParticles() {
+      particles = [];
+      for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+    }
+    function animateParticles() {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.shadowBlur = 0;
+      particles.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(animateParticles);
+    }
+    window.addEventListener('resize', () => { resizeCanvas(); initParticles(); });
+    resizeCanvas();
+    initParticles();
+    animateParticles();
+
+    // ---------- HEART RAIN EFFECT (falling hearts) ----------
+    const heartRainContainer = document.getElementById('heartRainContainer');
+    function createHeartRain() {
+      setInterval(() => {
+        if (!websiteRevealed) return; // only when main content active
+        const heart = document.createElement('div');
+        heart.classList.add('falling-heart');
+        heart.innerHTML = ['❤️', '💖', '💗', '🌸', '✨'][Math.floor(Math.random() * 5)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.fontSize = (Math.random() * 20 + 16) + 'px';
+        heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+        heart.style.animationDelay = '0s';
+        heartRainContainer.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+      }, 380);
+    }
+    createHeartRain();
+
+    // ---------- MOUSE GLOW ----------
+    const glowDiv = document.getElementById('mouseGlow');
+    document.addEventListener('mousemove', (e) => {
+      glowDiv.style.left = e.clientX + 'px';
+      glowDiv.style.top = e.clientY + 'px';
+    });
+
+    // ---------- FLOATING BUTTERFLIES & ROSES (Ambiance) ----------
+    function createFloatingElements() {
+      const symbols = ['🦋', '🌹', '🌟', '💖', '🌸'];
+      for (let i = 0; i < 15; i++) {
+        let el = document.createElement('div');
+        el.classList.add('floating-butterfly');
+        el.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.left = Math.random() * 90 + '%';
+        el.style.top = Math.random() * 90 + '%';
+        el.style.fontSize = (Math.random() * 25 + 20) + 'px';
+        el.style.animationDelay = Math.random() * 5 + 's';
+        el.style.animationDuration = (Math.random() * 12 + 8) + 's';
+        document.body.appendChild(el);
+      }
+    }
+    createFloatingElements();
+
+    // ---------- RELATIONSHIP TIMER (starting date: 15 May 2023 - romantic) ----------
+    const startDate = new Date(2023, 4, 15); // May 15, 2023 - adjust to a real special day
+    function updateTimer() {
+      const now = new Date();
+      const diff = now - startDate;
+      const secondsTotal = Math.floor(diff / 1000);
+      const days = Math.floor(secondsTotal / 86400);
+      const hours = Math.floor((secondsTotal % 86400) / 3600);
+      const minutes = Math.floor((secondsTotal % 3600) / 60);
+      const seconds = secondsTotal % 60;
+      document.getElementById('days').innerText = days;
+      document.getElementById('hours').innerText = hours;
+      document.getElementById('minutes').innerText = minutes;
+      document.getElementById('seconds').innerText = seconds;
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    // ---------- TYPEWRITER LOVE LETTER (Romantic emotional content) ----------
+    const loveMsg = `My dearest Adina, 💗\n\nEvery single day with you feels like a beautiful dream. I’m sorry for any moment I made you frown — your happiness is my universe. Your laughter echoes in my heart, and I promise to cherish you, protect you, and love you beyond all stars. You are my sanctuary, my poetry, my forever. I love you more than words can paint. 🌙✨`;
+    const typeElement = document.getElementById('typewriterElement');
+    let i = 0;
+    function typeWriter() {
+      if (i < loveMsg.length) {
+        typeElement.innerHTML += loveMsg.charAt(i);
+        i++;
+        setTimeout(typeWriter, 45);
+      }
+    }
+    // start typewriter when letter visible, but can start after reveal
+    function startTypewriter() { if (typeElement.innerHTML === "") typeWriter(); }
+
+    // ---------- GALLERY 3D TILT EFFECT (simple mousemove tilt) ----------
+    const tiltCards = document.querySelectorAll('.tilt-card');
+    tiltCards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateY = ((x - centerX) / centerX) * 12;
+        const rotateX = ((centerY - y) / centerY) * 12;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+        card.style.transition = '0.05s';
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        card.style.transition = '0.3s';
+      });
+    });
+
+    // ---------- SCROLL REVEAL (fade up) ----------
+    const revealElements = document.querySelectorAll('#loveLetter, #gallery, #timerSection, #reasons, #finalSection');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.15 });
+    revealElements.forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(35px)';
+      el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+      observer.observe(el);
+    });
+
+    // ---------- CONFETTI on final button ----------
+    const finalBtn = document.getElementById('finalForeverBtn');
+    finalBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      canvasConfetti({ particleCount: 220, spread: 100, origin: { y: 0.6 }, colors: ['#ff97cc', '#ff4794', '#ff79bc', '#ffffff'] });
+      canvasConfetti({ particleCount: 100, spread: 70, origin: { y: 0.3, x: 0.2 }, startVelocity: 20 });
+      canvasConfetti({ particleCount: 100, spread: 70, origin: { y: 0.4, x: 0.8 }, startVelocity: 20 });
+      // show sweet alert style floating message
+      const toast = document.createElement('div');
+      toast.innerText = '💍 Forever & Always, Adina 💖';
+      toast.style.position = 'fixed'; toast.style.bottom = '30%'; toast.style.left = '50%'; toast.style.transform = 'translateX(-50%)';
+      toast.style.background = '#ff83b9cc'; toast.style.backdropFilter = 'blur(12px)'; toast.style.padding = '14px 28px';
+      toast.style.borderRadius = '60px'; toast.style.fontWeight = 'bold'; toast.style.zIndex = '9999'; toast.style.fontSize = '1.3rem';
+      toast.style.color = 'white'; toast.style.border = '1px solid white'; document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    });
+
+    // ---------- REVEAL WEBSITE AFTER HEART / BUTTON CLICK with cinematic animation ----------
+    function revealWebsite() {
+      if (websiteRevealed) return;
+      websiteRevealed = true;
+      // Play music after user gesture
+      bgAudio.play().then(() => {
+        musicPlaying = true;
+        muteBtn.innerHTML = '🔊';
+      }).catch(() => { console.log("audio block bypassed, but user clicked anyway"); });
+      // Add main visible class
+      mainWrapper.classList.add('main-visible');
+      // Splash fadeaway
+      splash.classList.add('splash-hidden');
+      // trigger typewriter after a moment
+      setTimeout(() => { startTypewriter(); }, 400);
+      // additional cinematic effect: glowing message
+      const style = document.createElement('style');
+      style.textContent = `.main-content { animation: fadeInCinema 1.2s ease-out; } @keyframes fadeInCinema { 0% { opacity: 0; filter: blur(8px); } 100% { opacity: 1; filter: blur(0); }}`;
+      document.head.appendChild(style);
+      // small heart burst
+      canvasConfetti({ particleCount: 40, spread: 45, origin: { y: 0.5, x: 0.5 }, colors: ['#ff77bb'] });
+    }
+
+    // click events: heart or button reveal website
+    const heartDiv = document.getElementById('splashHeart');
+    const openBtn = document.getElementById('openHeartBtn');
+    heartDiv.addEventListener('click', (e) => { e.stopPropagation(); revealWebsite(); });
+    openBtn.addEventListener('click', (e) => { e.stopPropagation(); revealWebsite(); });
+    splash.addEventListener('click', (e) => { if (e.target === splash) revealWebsite(); });
+
+    // Mute/Unmute logic
+    muteBtn.addEventListener('click', () => {
+      if (!bgAudio.paused) {
+        bgAudio.pause();
+        muteBtn.innerHTML = '🔇';
+        musicPlaying = false;
+      } else {
+        bgAudio.play().catch(()=>{});
+        muteBtn.innerHTML = '🔊';
+        musicPlaying = true;
+      }
+    });
+
+    // also if user reveals website manually we keep ability to toggle
+    window.addEventListener('load', () => {
+      // preload but don't autoplay
+      bgAudio.volume = 0.45;
+    });
+    // additional floating hearts on click (romantic microinteraction)
+    document.body.addEventListener('click', (e) => {
+      if (!websiteRevealed) return;
+      const heartEmoji = document.createElement('div');
+      heartEmoji.innerHTML = '❤️';
+      heartEmoji.style.position = 'absolute';
+      heartEmoji.style.left = e.clientX + 'px';
+      heartEmoji.style.top = e.clientY + 'px';
+      heartEmoji.style.fontSize = '28px';
+      heartEmoji.style.pointerEvents = 'none';
+      heartEmoji.style.filter = 'drop-shadow(0 0 8px #ff3d8c)';
+      heartEmoji.style.animation = 'fall 0.7s ease-out forwards';
+      heartEmoji.style.zIndex = '99999';
+      document.body.appendChild(heartEmoji);
+      setTimeout(() => heartEmoji.remove(), 700);
+    });
+  })();
+</script>
+</body>
+</html>
